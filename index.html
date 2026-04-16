@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faizal Salsabila - Premium Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --panel-bg: rgba(255, 255, 255, 0.03);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --gold-light: #fef08a;
+            --gold-main: #eab308;
+            --gold-dark: #ca8a04;
+            --neon-blue: #38bdf8;
+            --neon-purple: #a855f7;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Mewah */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-main); }
+
+        /* Background Effects */
+        .ambient-bg {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.05), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.05), transparent 25%);
+        }
+
+        /* Glass Panels */
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.5);
+        }
+
+        /* Text Gradients */
+        .text-gradient-blue {
+            background: linear-gradient(to right, #7dd3fc, #38bdf8, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(to right, var(--gold-light), var(--gold-main));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glowing Progress */
+        .progress-track { background: rgba(255,255,255,0.1); height: 6px; border-radius: 10px; overflow: hidden; }
+
+        /* Animations */
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(56, 189, 248, 0.5); }
+        }
+        .animate-glow { animation: glow 4s infinite; }
+
+        /* Timeline Glowing */
+        .timeline-dot {
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--gold-main);
+            box-shadow: 0 0 15px var(--gold-main);
+            border: 3px solid #0b0f19;
+            position: absolute; left: -8px; top: 0;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, var(--gold-main), var(--neon-blue), rgba(56, 189, 248, 0.1));
+            z-index: 1;
+        }
+
+        /* Modals Dark Theme */
+        .modal {
+            display: none; position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+            overflow-y: auto; padding: 2rem 1rem;
+        }
+        .modal-content {
+            background: #111827; border: 1px solid var(--panel-border);
+            max-width: 900px; margin: 0 auto; border-radius: 24px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5); position: relative;
+            animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .close-btn {
+            background: rgba(255,255,255,0.1); border: none; color: white;
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s;
+        }
+        .close-btn:hover { background: #ef4444; box-shadow: 0 0 15px #ef4444; transform: rotate(90deg); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="ambient-bg"></div>
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl glass-panel px-6 py-4 z-50 flex justify-between items-center" style="border-radius: 100px;">
+        <a href="#" class="text-xl font-extrabold tracking-widest text-white flex items-center gap-2">
+            <span class="text-gradient-blue">FS.</span>
+        </a>
+        <ul class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-[0.2em] text-slate-300">
+            <li><a href="#about" class="hover:text-white transition">About</a></li>
+            <li><a href="#education" class="hover:text-white transition">Education</a></li>
+            <li><a href="#projects" class="hover:text-white transition">Projects</a></li>
+            <li><a href="#skills" class="hover:text-white transition">Skills</a></li>
+            <li><a href="#certificates" class="hover:text-white transition">Certificates</a></li>
+        </ul>
+        <a href="cv/CV.pdf" download class="btn-gold px-5 py-2 rounded-full text-xs uppercase tracking-widest">
+            <i class="fas fa-download mr-2 opacity-50"></i> Get CV
+        </a>
+    </nav>
+
+    <section id="about" class="min-h-screen flex items-center pt-32 pb-20 px-6 relative">
+        <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="order-2 lg:order-1 relative z-10 reveal">
+                <h1 class="text-5xl lg:text-[4.5rem] font-extrabold leading-tight mb-4">
+                    Hi, I'm <br>
+                    <span class="text-gradient-blue">Faizal Salsabila</span>
+                </h1>
+                
+                <h2 class="text-2xl text-slate-300 font-semibold mb-6">Front-End Developer & IT Specialist</h2>
+                
+                <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-lg">
+                    An Information Systems graduate with a versatile skill set spanning modern <span class="text-white font-bold">Front-End Engineering</span>, proactive <span class="text-white font-bold">IT Support</span>, and <span class="text-white font-bold">Cybersecurity</span> fundamentals. Passionate about designing secure, user-centric web applications and optimizing system infrastructures to deliver robust digital experiences.
+                </p>
+                
+                <div class="flex flex-wrap gap-5 mb-10">
+                    <a href="cv/CV.pdf" download class="btn-gold px-8 py-4 rounded-xl flex items-center gap-3">
+                        <i class="fas fa-file-download"></i> Download CV
+                    </a>
+                </div>
+            </div>
+
+            <div class="order-1 lg:order-2 flex justify-center lg:justify-end reveal">
+                <div class="relative w-[300px] h-[400px] lg:w-[420px] lg:h-[520px]">
+                    <div class="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full"></div>
+                    
+                    <div class="glass-panel w-full h-full p-2 relative z-10 animate-glow">
+                        <img src="images/Picture22.jpg" alt="Faizal" class="w-full h-full object-cover rounded-[16px] filter contrast-105">
+                    </div>
+                    
+                    <div class="absolute -bottom-6 -left-10 glass-panel p-5 flex items-center gap-4 z-20 border-yellow-500/50">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-300 to-yellow-600 text-slate-900 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(234,179,8,0.4)]">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">GPA Score</p>
+                            <p class="text-2xl font-extrabold text-white">3.62 <span class="text-sm text-yellow-500">/4.00</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="education" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto reveal">
+            <h2 class="text-3xl font-extrabold mb-12 text-white uppercase tracking-widest text-center">Education <span class="text-gradient-gold">Journey</span></h2>
+            
+            <div class="glass-panel p-10 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-yellow-500/10 blur-[100px] rounded-full"></div>
+                
+                <div class="relative pl-8 pb-4">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="relative mb-16">
+                        <div class="timeline-dot"></div>
+                        <h3 class="text-2xl font-extrabold text-white">Universitas Gunadarma</h3>
+                        <p class="text-yellow-500 font-bold mb-4">Bachelor's Degree in Information Systems • Sep 2021 – Sep 2025</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-400 leading-relaxed">
+                            <div class="glass-panel p-4 border-l-2 border-l-cyan-500 bg-white/5">
+                                <strong class="text-white block mb-1">Final Project</strong>
+                                WebGIS for Flood-Prone Area Identification using SDLC methodology and spatial data.
+                            </div>
+                            <div class="glass-panel p-4 border-l-2 border-l-purple-500 bg-white/5">
+                                <strong class="text-white block mb-1">Web Development</strong>
+                                Built PT. Wijaya Makmur company website (HTML, CSS, JS, PHP, MySQL) & Hole Liquid Store.
+                            </div>
+                            <div class="glass-panel p-4 border-l-2 border-l-yellow-500 bg-white/5 md:col-span-2">
+                                <strong class="text-white block mb-1">UI/UX Design</strong>
+                                Designed Hole Liquid store's UI/UX using Figma with Design Thinking methodology.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-6">
+                        <div class="timeline-dot" style="background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); border-color: #0b0f19;"></div>
+                        <h3 class="text-2xl font-extrabold text-white">Specialized IT Training & Exploration</h3>
+                        <p class="text-cyan-400 font-bold mb-4">Independent Study & Certifications • 2022 – Present</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-400 leading-relaxed">
+                            <div class="glass-panel p-4 border-l-2 border-l-pink-500 bg-white/5">
+                                <strong class="text-white block mb-1">Front-End Engineering</strong>
+                                Mastering modern web technologies including HTML5, CSS3, Tailwind, and advanced JavaScript to build highly interactive and responsive user interfaces.
+                            </div>
+                            <div class="glass-panel p-4 border-l-2 border-l-emerald-500 bg-white/5">
+                                <strong class="text-white block mb-1">Cybersecurity Fundamentals</strong>
+                                Understanding network security protocols, threat mitigation, data protection, vulnerability assessments, and secure coding practices.
+                            </div>
+                            <div class="glass-panel p-4 border-l-2 border-l-blue-500 bg-white/5 md:col-span-2">
+                                <strong class="text-white block mb-1">IT Support & System Infrastructure</strong>
+                                Gained hands-on expertise in hardware/software troubleshooting, system administration, network configuration, and providing technical solutions for operational efficiency.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-extrabold mb-12 text-white uppercase tracking-widest text-center reveal">Featured <span class="text-gradient-blue">Projects</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <div class="glass-panel p-6 relative overflow-hidden group hover:border-cyan-500/50 transition reveal">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-cyan-500/20 blur-[50px] rounded-full group-hover:bg-cyan-500/30 z-0"></div>
+                    
+                    <div class="h-48 bg-gradient-to-br from-cyan-900/50 to-blue-900/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-white/10 relative z-10">
+                        <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-3 transition backdrop-blur-md z-20">
+                            <button onclick="openProjectModal('projectModal1')" class="btn-gold px-5 py-2 rounded-full text-xs font-bold w-36 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-images mr-1"></i> View Gallery</button>
+                        </div>
+                        <i class="fas fa-map-marked-alt text-6xl text-cyan-500 group-hover:scale-110 transition duration-500 z-10"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-extrabold text-white mb-2">WebGIS Flood Maps</h3>
+                        <p class="text-xs text-cyan-400 font-bold mb-4 uppercase tracking-widest">PHP • MySQL • Leaflet.js</p>
+                        <p class="text-sm text-slate-400 mb-2 leading-relaxed">Built interactive flood risk maps using PHP, Leaflet.js, and MySQL. Mapped flood-affected areas during 2024-2025.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 relative overflow-hidden group hover:border-yellow-500/50 transition reveal">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-yellow-500/20 blur-[50px] rounded-full group-hover:bg-yellow-500/30 z-0"></div>
+                    
+                    <div class="h-48 bg-gradient-to-br from-orange-900/50 to-yellow-900/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-white/10 relative z-10">
+                        <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-3 transition backdrop-blur-md z-20">
+                            <button onclick="openProjectModal('projectModal2')" class="btn-gold px-5 py-2 rounded-full text-xs font-bold w-36 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-images mr-1"></i> 28 Screens</button>
+                            <a href="https://www.figma.com/design/9UzqaFuSCn8BAz0nR4HbVq/projek-ical?node-id=0-1&t=W9xMy74hamN3isVc-1" target="_blank" class="bg-white/10 border border-white/30 hover:bg-white/20 text-white px-5 py-2 rounded-full text-xs font-bold w-36 text-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75"><i class="fab fa-figma mr-1"></i> Prototype</a>
+                        </div>
+                        <i class="fab fa-figma text-6xl text-yellow-500 group-hover:scale-110 transition duration-500 z-10"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-extrabold text-white mb-2">Hole Liquid UI/UX</h3>
+                        <p class="text-xs text-yellow-500 font-bold mb-4 uppercase tracking-widest">Figma • UI/UX Design</p>
+                        <p class="text-sm text-slate-400 mb-2 leading-relaxed">Designed a complete UI/UX system for an e-commerce platform, including product catalog flow and admin dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 relative overflow-hidden group hover:border-pink-500/50 transition reveal">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-pink-500/20 blur-[50px] rounded-full group-hover:bg-pink-500/30 z-0"></div>
+                    
+                    <div class="h-48 bg-gradient-to-br from-pink-900/50 to-rose-900/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-white/10 relative z-10">
+                        <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-3 transition backdrop-blur-md z-20">
+                            <button onclick="openProjectModal('projectModal3')" class="btn-gold px-5 py-2 rounded-full text-xs font-bold w-36 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-images mr-1"></i> View Result</button>
+                        </div>
+                        <i class="fas fa-shopping-cart text-6xl text-pink-500 group-hover:scale-110 transition duration-500 z-10"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-extrabold text-white mb-2">Hole Liquid Store</h3>
+                        <p class="text-xs text-pink-400 font-bold mb-4 uppercase tracking-widest">HTML • CSS • JS</p>
+                        <p class="text-sm text-slate-400 mb-2 leading-relaxed">Designed the product display interface and pricing dashboard including one-click purchase integration via WhatsApp.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 relative overflow-hidden group hover:border-emerald-500/50 transition reveal">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/20 blur-[50px] rounded-full group-hover:bg-emerald-500/30 z-0"></div>
+                    
+                    <div class="h-48 bg-gradient-to-br from-teal-900/50 to-emerald-900/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-white/10 relative z-10">
+                        <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-3 transition backdrop-blur-md z-20">
+                            <button onclick="openProjectModal('projectModal4')" class="btn-gold px-5 py-2 rounded-full text-xs font-bold w-36 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-images mr-1"></i> View System</button>
+                        </div>
+                        <i class="fas fa-archive text-6xl text-emerald-500 group-hover:scale-110 transition duration-500 z-10"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-extrabold text-white mb-2">PT. Wijaya Makmur</h3>
+                        <p class="text-xs text-emerald-400 font-bold mb-4 uppercase tracking-widest">PHP • Web Development</p>
+                        <p class="text-sm text-slate-400 mb-2 leading-relaxed">Developed a professional web-based archiving system utilizing HTML, CSS, JavaScript and PHP for the company.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 relative overflow-hidden group hover:border-orange-500/50 transition reveal">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-orange-500/20 blur-[50px] rounded-full group-hover:bg-orange-500/30 z-0"></div>
+                    
+                    <div class="h-48 bg-gradient-to-br from-orange-900/50 to-amber-900/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-white/10 relative z-10">
+                        <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-3 transition backdrop-blur-md z-20">
+                            <button onclick="openProjectModal('projectModal5')" class="btn-gold px-5 py-2 rounded-full text-xs font-bold w-36 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-images mr-1"></i> View Gallery</button>
+                            <a href="https://nescafe-yow1-i6ig3mhek-faizal-salsabilas-projects.vercel.app/" target="_blank" class="bg-white/10 border border-white/30 hover:bg-white/20 text-white px-5 py-2 rounded-full text-xs font-bold w-36 text-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75"><i class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                        </div>
+                        <i class="fas fa-store text-6xl text-orange-500 group-hover:scale-110 transition duration-500 z-10"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-extrabold text-white mb-2">Nescafe</h3>
+                        <p class="text-xs text-orange-400 font-bold mb-4 uppercase tracking-widest">Front-End Developer</p>
+                        <p class="text-sm text-slate-400 mb-2 leading-relaxed">Developed a modern e-commerce website for a bakery business as a Front-End Developer.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 relative overflow-hidden group hover:border-purple-500/50 transition reveal">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-purple-500/20 blur-[50px] rounded-full group-hover:bg-purple-500/30 z-0"></div>
+                    
+                    <div class="h-48 bg-gradient-to-br from-purple-900/50 to-indigo-900/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-white/10 relative z-10">
+                        <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-3 transition backdrop-blur-md z-20">
+                            <button onclick="openProjectModal('projectModal6')" class="btn-gold px-5 py-2 rounded-full text-xs font-bold w-36 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-images mr-1"></i> View Gallery</button>
+                            <a href="https://ps-5-4ygq.vercel.app/" target="_blank" class="bg-white/10 border border-white/30 hover:bg-white/20 text-white px-5 py-2 rounded-full text-xs font-bold w-36 text-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75"><i class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                        </div>
+                        <i class="fas fa-server text-6xl text-purple-500 group-hover:scale-110 transition duration-500 z-10"></i>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-extrabold text-white mb-2">P5 Nexus</h3>
+                        <p class="text-xs text-purple-400 font-bold mb-4 uppercase tracking-widest">Front-End Developer</p>
+                        <p class="text-sm text-slate-400 mb-2 leading-relaxed">Developed a comprehensive IT Services and HR management platform as a Front-End Developer to streamline operations.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto glass-panel p-10 reveal border-t border-white/10">
+            <h3 class="text-2xl font-extrabold mb-12 text-white uppercase tracking-widest text-center">Technical <span class="text-gradient-gold">Skills</span></h3>
+            
+            <div class="grid md:grid-cols-2 gap-x-16 gap-y-8 max-w-5xl mx-auto">
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>HTML / CSS / Tailwind</span><span class="text-gold-main">90%</span></div>
+                        <div class="progress-track"><div style="width: 90%; background: var(--gold-main); box-shadow: 0 0 10px var(--gold-main); height: 100%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>JavaScript & Modern Frontend</span><span class="text-gold-main">80%</span></div>
+                        <div class="progress-track"><div style="width: 80%; background: var(--gold-main); box-shadow: 0 0 10px var(--gold-main); height: 100%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>PHP & Frameworks (CodeIgniter)</span><span class="text-gold-main">70%</span></div>
+                        <div class="progress-track"><div style="width: 70%; background: var(--gold-main); box-shadow: 0 0 10px var(--gold-main); height: 100%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>UI/UX Design (Figma)</span><span class="text-gold-main">85%</span></div>
+                        <div class="progress-track"><div style="width: 85%; background: var(--gold-main); box-shadow: 0 0 10px var(--gold-main); height: 100%;"></div></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>MySQL, SQL Server & Oracle</span><span class="text-neon-blue">85%</span></div>
+                        <div class="progress-track"><div style="width: 85%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); height: 100%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>IT Support & SysAdmin</span><span class="text-neon-blue">80%</span></div>
+                        <div class="progress-track"><div style="width: 80%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); height: 100%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>Cybersecurity & Networking</span><span class="text-neon-blue">75%</span></div>
+                        <div class="progress-track"><div style="width: 75%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); height: 100%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2"><span>Version Control (Git/GitHub)</span><span class="text-neon-blue">85%</span></div>
+                        <div class="progress-track"><div style="width: 85%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); height: 100%;"></div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-4">
+                <span class="glass-panel px-4 py-2 border-gold-main/30 text-xs font-bold text-white hover:border-gold-main transition cursor-default"><i class="fas fa-code mr-1"></i> VS Code</span>
+                <span class="glass-panel px-4 py-2 border-gold-main/30 text-xs font-bold text-white hover:border-gold-main transition cursor-default"><i class="fas fa-rocket mr-1"></i> Postman</span>
+                <span class="glass-panel px-4 py-2 border-neon-blue/30 text-xs font-bold text-white hover:border-neon-blue transition cursor-default"><i class="fab fa-linux mr-1"></i> Linux OS</span>
+                <span class="glass-panel px-4 py-2 border-neon-blue/30 text-xs font-bold text-white hover:border-neon-blue transition cursor-default"><i class="fas fa-network-wired mr-1"></i> Networking (TCP/IP)</span>
+                <span class="glass-panel px-4 py-2 border-neon-blue/30 text-xs font-bold text-white hover:border-neon-blue transition cursor-default"><i class="fas fa-shield-alt mr-1"></i> Web Security</span>
+                <span class="glass-panel px-4 py-2 border-neon-blue/30 text-xs font-bold text-white hover:border-neon-blue transition cursor-default"><i class="fas fa-tools mr-1"></i> Hardware Troubleshooting</span>
+                <span class="glass-panel px-4 py-2 border-purple-500/30 text-xs font-bold text-white hover:border-purple-500 transition cursor-default"><i class="fas fa-server mr-1"></i> System Administration</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-extrabold mb-12 text-white uppercase tracking-widest text-center reveal">Licenses & <span class="text-gradient-gold">Certificates</span></h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal1')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/Building website using HTML 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Building website using HTML</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • May 2024</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal2')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/Creating Business Intelligenc 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Creating Business Intelligence</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Jun 2025</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal3')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/Data Preparation for Business Processes 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Data Preparation</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Sep 2024</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal4')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/FUDAMENTAAL ERP 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Fundamental ERP</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Aug 2022</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal5')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/FUDAMENTAL DBMS 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Fundamental DBMS</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Feb 2022</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal6')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/ORACLE FOR BEGINNER 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Oracle For Beginner</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Feb 2023</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal7')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/ORACLE FOR INTERMEDIATE 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">Oracle Intermediate</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Aug 2024</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal8')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/SQL SERVER FOR BEGINNER 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">SQL Server Beginner</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Feb 2023</p>
+                </div>
+
+                <div class="glass-panel p-4 cursor-pointer group hover:border-gold-main/50 transition reveal" onclick="openModal('modal9')">
+                    <div class="h-48 bg-slate-800 rounded-xl mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition z-10"><i class="fas fa-search-plus text-3xl text-gold-main"></i></div>
+                        <img src="images/SQL SERVER FOR INTERMEDIATE 1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-extrabold text-white mb-1">SQL Server Intermediate</h4>
+                    <p class="text-xs text-gold-main font-bold uppercase">Gunadarma • Feb 2024</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="glass-panel p-12 text-center border-t border-gold-main/30">
+                <h2 class="text-3xl font-extrabold mb-8 text-white uppercase tracking-widest">Let's <span class="text-gradient-gold">Connect</span></h2>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="mailto:faisalsalsabil395@gmail.com" class="w-16 h-16 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:border-white hover:scale-110 transition text-2xl"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/628567659891" target="_blank" class="w-16 h-16 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-green-400 hover:border-green-400 hover:scale-110 transition text-2xl"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/in/faizal-salsabila/" target="_blank" class="w-16 h-16 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-blue-400 hover:border-blue-400 hover:scale-110 transition text-2xl"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com/isaljoo_" target="_blank" class="w-16 h-16 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 hover:scale-110 transition text-2xl"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-white/10 text-center">
+        <p class="text-slate-500 text-[10px] tracking-[0.3em] uppercase">&copy; 2026 Faizal Salsabila. All Rights Reserved.</p>
+    </footer>
+
+    <div id="projectModal1" class="modal" onclick="closeOutside(event, 'projectModal1')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">WebGIS Flood Maps</h3>
+                <button class="close-btn" onclick="closeModal('projectModal1')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8">
+                <div class="space-y-6">
+                    <img src="images/webgis/gambar 1.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 2.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 3.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar4.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 5.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 6.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 7.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 8.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/webgis/gambar 9.jpg" class="w-full rounded-xl border border-white/10">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal2" class="modal" onclick="closeOutside(event, 'projectModal2')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Hole Liquid UI/UX</h3>
+                <button class="close-btn" onclick="closeModal('projectModal2')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <img src="images/Design Hole Liquid/gambar 1.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 2.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 3.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 4.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 5.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 6.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 7.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 8.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 9.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 10.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 11.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 12.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 13.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 14.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 15.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 16.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 17.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 18.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 19.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 20.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 21.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 22.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 23.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 24.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 25.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 26.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 27.jpg" class="w-full rounded-xl border border-white/10">
+                    <img src="images/Design Hole Liquid/gambar 28.jpg" class="w-full rounded-xl border border-white/10">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal3" class="modal" onclick="closeOutside(event, 'projectModal3')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Hole Liquid Web</h3>
+                <button class="close-btn" onclick="closeModal('projectModal3')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8">
+                <img src="images/Hole Liquid/gambar 1.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal4" class="modal" onclick="closeOutside(event, 'projectModal4')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">PT. Wijaya Makmur</h3>
+                <button class="close-btn" onclick="closeModal('projectModal4')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/wijayakusuma/gambar 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/wijayakusuma/gambar 2.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/wijayakusuma/gambar 3.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/wijayakusuma/gambar 4.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/wijayakusuma/gambar 5.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/wijayakusuma/gambar 6.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal5" class="modal" onclick="closeOutside(event, 'projectModal5')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Nescafe</h3>
+                <button class="close-btn" onclick="closeModal('projectModal5')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/nescafe/gambar 1.jpg" alt="Nescafe Project 1" class="w-full rounded-xl border border-white/10">
+                <img src="images/nescafe/gambar 2.jpg" alt="Nescafe Project 2" class="w-full rounded-xl border border-white/10">
+                <img src="images/nescafe/gambar 3.jpg" alt="Nescafe Project 3" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal6" class="modal" onclick="closeOutside(event, 'projectModal6')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">P5 Nexus</h3>
+                <button class="close-btn" onclick="closeModal('projectModal6')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/ps5/gambar 1.jpg" alt="P5 Nexus Project 1" class="w-full rounded-xl border border-white/10">
+                <img src="images/ps5/gambar 2.jpg" alt="P5 Nexus Project 2" class="w-full rounded-xl border border-white/10">
+                <img src="images/ps5/gambar 3.jpg" alt="P5 Nexus Project 3" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal1" class="modal" onclick="closeOutside(event, 'modal1')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Building website using HTML</h3>
+                <button class="close-btn" onclick="closeModal('modal1')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/Building website using HTML 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/Building website using HTML 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal" onclick="closeOutside(event, 'modal2')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Business Intelligence</h3>
+                <button class="close-btn" onclick="closeModal('modal2')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/Creating Business Intelligenc 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/Creating Business Intelligenc 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal" onclick="closeOutside(event, 'modal3')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Data Preparation</h3>
+                <button class="close-btn" onclick="closeModal('modal3')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/Data Preparation for Business Processes 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/Data Preparation for Business Processes 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal" onclick="closeOutside(event, 'modal4')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Fundamental ERP</h3>
+                <button class="close-btn" onclick="closeModal('modal4')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/FUDAMENTAAL ERP 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/FUDAMENTAAL ERP 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal5" class="modal" onclick="closeOutside(event, 'modal5')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Fundamental DBMS</h3>
+                <button class="close-btn" onclick="closeModal('modal5')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/FUDAMENTAL DBMS 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/FUDAMENTAL DBMS 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal" onclick="closeOutside(event, 'modal6')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Oracle For Beginner</h3>
+                <button class="close-btn" onclick="closeModal('modal6')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/ORACLE FOR BEGINNER 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/ORACLE FOR BEGINNER 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal7" class="modal" onclick="closeOutside(event, 'modal7')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">Oracle Intermediate</h3>
+                <button class="close-btn" onclick="closeModal('modal7')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/ORACLE FOR INTERMEDIATE 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/ORACLE FOR INTERMEDIATE 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal8" class="modal" onclick="closeOutside(event, 'modal8')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">SQL Server Beginner</h3>
+                <button class="close-btn" onclick="closeModal('modal8')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/SQL SERVER FOR BEGINNER 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/SQL SERVER FOR BEGINNER 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal9" class="modal" onclick="closeOutside(event, 'modal9')">
+        <div class="modal-content">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <h3 class="text-xl font-extrabold text-white">SQL Server Intermediate</h3>
+                <button class="close-btn" onclick="closeModal('modal9')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 space-y-6">
+                <img src="images/SQL SERVER FOR INTERMEDIATE 1.jpg" class="w-full rounded-xl border border-white/10">
+                <img src="images/SQL SERVER FOR INTERMEDIATE 2.jpg" class="w-full rounded-xl border border-white/10">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Reveal Animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal Functions
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function openProjectModal(id) { openModal(id); }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        function closeOutside(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
